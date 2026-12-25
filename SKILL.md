@@ -51,3 +51,10 @@ faster-whisper、Demucs（或 Kaggle GPU）、Fish Audio API、auto-asmr、ffmpe
 - auto-asmr：克隆 github.com/nasuiyile/auto-asmr，Python 版 `asmr_binaural.py`，依赖 numpy/scipy/h5py。
 - ffmpeg/ffprobe：截段、混音、响度、核验时长。
 - GitHub：登录存保险库，skill 留档仓库，更新后同步 SKILL.md + README.md。
+
+## 贴耳处理区分（不是所有音频都要）
+
+- **需要贴耳**：原作是双耳/耳边轻语场景（催眠引导、耳边低语、掏耳、近距离陪伴），或用户明确要贴耳效果。判断依据：原音频左右声道差异大、人声近场气声多、标题/场景写明 binaural/耳元。
+- **不需要贴耳**：普通口播、远距离对话、剧情广播剧、音乐为主、原作本身是单声道或声场已定型。强行贴耳会让声音飘、定位怪。
+- **不确定时**：先出 20 秒贴耳与不贴耳两版试听，让用户选，再做全长。
+- 贴耳时风格：人声/轻语用「贴耳加强」，触发音用「掏耳」，音乐用「听歌」。
