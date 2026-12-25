@@ -31,3 +31,23 @@ faster-whisper、Demucs（或 Kaggle GPU）、Fish Audio API、auto-asmr、ffmpe
 4. **分离→转录→翻译→配音→对齐→贴耳→整合**：见上文流程，每步自查。
 5. **交付**：成品 MP3 时长与原轨一致，说明泄漏/改写等如实情况。
 6. **留档**：skill 更新后同步 GitHub 仓库 cafff157/asmr-zh-dub。
+
+## 准备工作：工具与算力申请
+
+### Fish Audio 语音（中文配音）
+- 注册：fish.audio，邮箱注册，不绑卡、不充值、不订阅。
+- API Key：在控制台创建 Scoped Key（含 TTS 权限），只存本地密钥文件 `~/.secrets/fish-audio-api-key`（权限 600），绝不进聊天/文件/仓库。
+- 模型：`s3-pro-free`，零余额可调用，不要凭零余额判不可用。请求头带 `model: s3-pro-free`（不放请求体），POST `https://api.fish.audio/v1/tts`。
+- 声线：选中文女声，记下 reference_id；脚本 `say.py "文本" 输出.mp3`，校验状态码/大小/时长，失败串行重试一次。
+
+### 免费算力（分离/转录大模型）
+- **Kaggle**（首选）：谷歌账号注册，手机+身份验证后解锁，每周 GPU 30 小时双 T4。笔记本内跑 Demucs/Whisper large-v3，输出下载传回，不开隧道。
+- **Colab**：谷歌账号，免费 T4 约 15GB，单次最长 12 小时。
+- **魔搭 ModelScope**：绑已实名阿里云账号，免费 GPU 36 小时（A10 24GB，单次最长 4 小时），Notebook 内运行、不远程调用；另有官方推理 API（Access Token 只存密钥文件）。
+- 规矩：不绑卡；注册/实名/验证码本人完成；额度用完及时停实例。
+
+### 本地工具
+- faster-whisper：建 venv 安装，av==12.3.0 兼容版；small 模型本地验证，大模型上 GPU。
+- auto-asmr：克隆 github.com/nasuiyile/auto-asmr，Python 版 `asmr_binaural.py`，依赖 numpy/scipy/h5py。
+- ffmpeg/ffprobe：截段、混音、响度、核验时长。
+- GitHub：登录存保险库，skill 留档仓库，更新后同步 SKILL.md + README.md。

@@ -23,3 +23,7 @@
 ## 依赖
 
 faster-whisper、Demucs、Fish Audio API、auto-asmr、ffmpeg。本地装不上大模型时用 Kaggle 免费 GPU。
+
+## 准备工作
+
+Fish Audio 注册与 API Key、Kaggle/Colab/魔搭免费算力申请、本地工具安装，详见 SKILL.md「准备工作」一节。
