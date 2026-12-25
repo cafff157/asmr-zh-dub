@@ -22,3 +22,12 @@
 ## 依赖
 
 faster-whisper、Demucs（或 Kaggle GPU）、Fish Audio API、auto-asmr、ffmpeg。
+
+## 完整生成音频流程（从下载到成品）
+
+1. **获取源音频**：asmr.one 等站点下载 mp3，核验时长/采样率/声道。先问用户用哪轨、从哪开始。
+2. **试听样本**：先截 60 秒转录验证，再出 20 秒中文贴耳试听给用户确认效果，再做全长。
+3. **工具准备**：faster-whisper（venv，av==12.3.0 兼容）、auto-asmr 克隆、Fish Audio 脚本。本地大模型装不上就上 Kaggle GPU。
+4. **分离→转录→翻译→配音→对齐→贴耳→整合**：见上文流程，每步自查。
+5. **交付**：成品 MP3 时长与原轨一致，说明泄漏/改写等如实情况。
+6. **留档**：skill 更新后同步 GitHub 仓库 cafff157/asmr-zh-dub。
