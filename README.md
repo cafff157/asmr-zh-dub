@@ -13,7 +13,7 @@
 3. Demucs 分离人声/效果音（本地或 Kaggle GPU）
 4. faster-whisper large-v3 逐句转录（vad_filter=False）
 5. 翻译改写，琢磨语气，听不清按理解改
-6. Fish Audio 中文声线分段配音，无喘息声
+6. Fish Audio 声线（用户自选）分段配音，无喘息声
 7. 对齐时间戳，留呼吸空隙
 8. auto-asmr KU100 贴耳处理
 9. 与效果音混音整合，自查交付

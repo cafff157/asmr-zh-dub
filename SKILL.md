@@ -7,7 +7,7 @@
 1. **分离**：Demucs htdemucs_ft `--two-stems vocals`。本地装不上大依赖时去 Kaggle GPU 跑，下载 vocals.wav / no_vocals.wav。检查：两轨时长一致、效果音保留、记录人声泄漏位置。
 2. **转录**：faster-whisper large-v3，language=ja，词级时间戳，**vad_filter=False**（VAD 会丢轻声耳语，实测只剩 41 秒）。删除静音幻听段，标记可疑段（no_speech_prob>0.6 或 avg_logprob<-1）。
 3. **翻译改写**：逐句翻译，琢磨语气；听不清/可疑处按上下文理解改写，不逐字硬译。省略号/喘息段不配人声，喘息保留在效果音轨。
-4. **分段配音**：Fish Audio 甜妹声线 `[soft] [gentle]`，脚本 `~/workspace/fish-tts/say.py`，不要喘息声。合并相邻短句成段（139 段合并 46 段实测）。
+4. **分段配音**：Fish Audio 声线（用户自选） `[soft] [gentle]`，脚本 `~/workspace/fish-tts/say.py`，不要喘息声。合并相邻短句成段（139 段合并 46 段实测）。
 5. **对齐**：每段放原时间戳起点 +0.3s，语速放慢约 0.85 倍贴原节奏；全部落在原窗口内、无溢出，段后留呼吸空隙（最小 0.2s）。日中字数不同，靠语速和空隙调整，保证自然。
 6. **贴耳**：auto-asmr `asmr_binaural.py`（github.com/nasuiyile/auto-asmr，KU100 双耳），整轨人声处理。
 7. **整合**：效果音轨音量约 0.55（保留效果、压人声泄漏），限幅 + loudnorm -16 LUFS，峰值约 -1.6dB。
@@ -38,7 +38,7 @@ faster-whisper、Demucs（或 Kaggle GPU）、Fish Audio API、auto-asmr、ffmpe
 - 注册：fish.audio，邮箱注册，不绑卡、不充值、不订阅。
 - API Key：在控制台创建 Scoped Key（含 TTS 权限），只存本地密钥文件 `~/.secrets/fish-audio-api-key`（权限 600），绝不进聊天/文件/仓库。
 - 模型：`s3-pro-free`，零余额可调用，不要凭零余额判不可用。请求头带 `model: s3-pro-free`（不放请求体），POST `https://api.fish.audio/v1/tts`。
-- 声线：选中文女声，记下 reference_id；脚本 `say.py "文本" 输出.mp3`，校验状态码/大小/时长，失败串行重试一次。
+- 声线：声线由用户自选：列出候选中文声线试听，用户选定后记下 reference_id，不要默认指定某一声线；脚本 `say.py "文本" 输出.mp3`，校验状态码/大小/时长，失败串行重试一次。
 
 ### 免费算力（分离/转录大模型）
 - **Kaggle**（首选）：谷歌账号注册，手机+身份验证后解锁，每周 GPU 30 小时双 T4。笔记本内跑 Demucs/Whisper large-v3，输出下载传回，不开隧道。
