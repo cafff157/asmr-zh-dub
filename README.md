@@ -27,3 +27,8 @@ faster-whisper、Demucs、Fish Audio API、auto-asmr、ffmpeg。本地装不上�
 ## 准备工作
 
 Fish Audio 注册与 API Key、Kaggle/Colab/魔搭免费算力申请、本地工具安装，详见 SKILL.md「准备工作」一节。
+
+
+## 2026-12-26 更新
+- v3 触发音提取+区间替换版用户确认可接受：人声正常进出、日文残留均匀压低、空白预算 1.5 秒、逐句锚定，详见 SKILL.md。
+- 合成素材特化分离进展：素材池+600 条合成混音+冒烟脚本，赢 v3 基线才放大，未验收。
