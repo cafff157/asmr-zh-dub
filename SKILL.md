@@ -147,11 +147,3 @@ faster-whisper、Demucs（或 Kaggle GPU）、Fish Audio API、auto-asmr、ffmpe
 ### 已知取舍
 - 补底是同作品纯触发音循环，非原位置真实动作，细听可能察觉重复；池子越大、声道交替越好。
 - 调参方向：泄漏明显→降高频残留 G_HI；效果弱→抬补底 BED_MULT；空档塌陷→抬 BED_FLOOR/AGC。
-
-## 合成素材特化分离（2026-12-26 进展，未验收）
-目标：造数据微调 ASMR 特化分离（去掉日文说话、保留 nonverbal+sfx 底），解决重叠段分不开。GitHub 无现成 ASMR 三轨分离模型，路线=合成混音造数据+Roformer/MSST 微调+segmenter 三头辅助。
-- 素材池（本机私用）：纯触发音 180片×10s=30分钟（5源，segmenter speech 一票否决复检，48kHz 立体声 RMS-20dB）；中文干声 200句约13分钟（TTS 合成，声线用户自选）。
-- 合成数据集：train 500+val 100，8s/44.1kHz/立体声三轨 mix/bed/speech；先量真轨响度/频谱/左右分布再抽 SNR（实测 SNR~N(-1,4) 截断[-10,8]，30% 硬单耳）；两轨过同一 EQ+短混响链再求和；专造 overlap/quiet_speech/擦音难负例；按来源切分防泄漏（sfx 每源尾部、speech 尾部句入 val，id 交集为空）。
-- 冒烟：64/16 条 3 epoch 起，checkpoint 持久+断点续训；评估 SI-SDR(bed)/泄漏投影/高频保留，未分离 mix 基线 2.79dB。
-- 放大门槛（赢 v3 才放大）：合成 val SI-SDR 显著>2.79dB、泄漏<<0dB、高频保留≈0dB；真实轨同口径 sfx_high≥-2.69dB、leak_mid≤-31.85dB、leak_high≤-18.21dB、>1.5s 空白 0、接缝 0，重叠段单独算。
-- 边界：素材版权归原作者、勿二次分发；上云训练（哪怕私有数据集）需用户拍板，不擅自上传。微调是残留与完整度交易，泄漏和效果音保留两头都要量。
